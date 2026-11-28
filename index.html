@@ -1,0 +1,72 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="theme-color" content="#6c5ce7" />
+<title>SVG Editor</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<header id="topbar">
+  <button id="btn-undo" class="icon-btn" title="Undo">↶</button>
+  <button id="btn-redo" class="icon-btn" title="Redo">↷</button>
+  <div class="spacer"></div>
+  <button id="btn-invert-all" class="icon-btn" title="Invert canvas">◐</button>
+  <button id="btn-theme" class="icon-btn" title="Theme">☾</button>
+  <button id="btn-menu" class="icon-btn" title="Menu">☰</button>
+</header>
+
+<main id="stage">
+  <svg id="canvas" xmlns="http://www.w3.org/2000/svg"></svg>
+  <div id="hud"></div>
+</main>
+
+<!-- Tool palette -->
+<nav id="tools">
+  <button data-tool="select" class="tool active" title="Select">✥</button>
+  <button data-tool="rect" class="tool" title="Rectangle">▭</button>
+  <button data-tool="circle" class="tool" title="Circle">◯</button>
+  <button data-tool="line" class="tool" title="Line">╱</button>
+  <button data-tool="path" class="tool" title="Path">✎</button>
+  <button data-tool="freehand" class="tool" title="Draw">✏</button>
+  <button data-tool="node" class="tool" title="Nodes">◇</button>
+</nav>
+
+<!-- Bottom sheet: properties for selection -->
+<section id="sheet" class="collapsed">
+  <div id="sheet-handle"></div>
+  <div id="sheet-content">
+    <div class="row">
+      <label>Fill <input type="color" id="prop-fill" value="#6c5ce7"></label>
+      <label>Stroke <input type="color" id="prop-stroke" value="#2d3436"></label>
+      <label>Width <input type="range" id="prop-stroke-width" min="0" max="20" value="2"></label>
+    </div>
+    <div class="row">
+      <label>Opacity <input type="range" id="prop-opacity" min="0" max="100" value="100"></label>
+      <button id="btn-invert-el" class="btn">Invert element</button>
+      <button id="btn-delete" class="btn danger">Delete</button>
+    </div>
+  </div>
+</section>
+
+<!-- Menu modal -->
+<div id="menu-modal" class="modal hidden">
+  <div class="modal-card">
+    <h2>Menu</h2>
+    <button id="m-export" class="btn wide">Export SVG</button>
+    <button id="m-import" class="btn wide">Import SVG</button>
+    <button id="m-save" class="btn wide">Save to localStorage</button>
+    <button id="m-load" class="btn wide">Load from localStorage</button>
+    <button id="m-clear" class="btn wide danger">Clear canvas</button>
+    <button id="m-close" class="btn wide ghost">Close</button>
+  </div>
+</div>
+
+<input type="file" id="file-input" accept=".svg,image/svg+xml" hidden />
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
