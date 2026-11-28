@@ -38,7 +38,17 @@
 <!-- Bottom sheet: properties for selection -->
 <section id="sheet" class="collapsed">
   <div id="sheet-handle"></div>
-  <div id="sheet-content">
+    <div id="sheet-content">
+    <div class="row">
+      <strong id="sheet-title" style="font-size:14px">Nothing selected</strong>
+    </div>
+    <div class="row">
+      <button id="btn-move" class="btn">Move</button>
+      <button id="btn-delete" class="btn danger">Delete</button>
+      <button id="btn-del-node" class="btn danger" style="display:none">Delete node</button>
+      <button id="btn-convert-path" class="btn">Convert to path</button>
+      <button id="btn-done" class="btn ghost">Done</button>
+    </div>
     <div class="row">
       <label>Fill <input type="color" id="prop-fill" value="#6c5ce7"></label>
       <label>Stroke <input type="color" id="prop-stroke" value="#2d3436"></label>
@@ -47,13 +57,8 @@
     <div class="row">
       <label>Opacity <input type="range" id="prop-opacity" min="0" max="100" value="100"></label>
       <button id="btn-invert-el" class="btn">Invert element</button>
-      <button id="btn-delete" class="btn danger">Delete</button>
     </div>
-    <div id="node-row" class="row" style="display:none">
-      <button id="btn-del-node" class="btn danger">Delete node</button>
-      <button id="btn-convert-path" class="btn">Convert to path</button>
-      <button id="btn-done-node" class="btn ghost">Done</button>
-    </div>
+  </div>
   </div>
 </section>
 
